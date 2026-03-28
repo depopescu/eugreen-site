@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EU GREEN Portal</title>
+
+  <!-- Script Agora -->
+  <script defer src="https://cdn.jsdelivr.net/gh/KinoGlazPrusia/agora-component@main/dist/agora-bundle.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Bara albastră sus */
+    .top-bar {
+      height: 28px;
+      background: #0b4aa6;
+    }
+
+    /* Navbar verde */
+    .navbar {
+      background-color: #4a9f00;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo stânga */
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand img {
+      height: 55px;   /* ajustează dacă vrei mai mare/mic */
+    }
+
+    /* Meniu */
+    .menu {
+      display: flex;
+      gap: 35px;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+    }
+
+    /* Container conținut */
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    agora-component {
+      display: block;
+      width: 100%;
+      min-height: 750px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Bara albastră -->
+  <div class="top-bar"></div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+
+    <!-- LOGO (STÂNGA) -->
+    <div class="brand">
+      <img src="logo-eugreen.png" alt="EU GREEN Logo">
+    </div>
+
+    <!-- MENIU -->
+    <div class="menu">
+      <a onclick="loadPage('/student-courses-no-menu')">Cursuri</a>
+      <a onclick="loadPage('/doctoral-courses-no-menu')">Cursuri doctorale</a>
+      <a onclick="loadPage('/internships-no-menu')">Internships</a>
+      <a onclick="loadPage('/sustainability-projects-no-menu')">Sustainability Projects</a>
+    </div>
+
+  </div>
+
+  <!-- Conținut -->
+  <div class="container">
+    <h2>EU GREEN - University of Oradea</h2>
+
+    <div id="agora-container">
+      <agora-component
+        domain="https://eugreen.pre.widening.eu"
+        url="/doctoral-courses-no-menu"
+        auto-resize>
+      </agora-component>
+    </div>
+  </div>
+
+  <!-- Script pentru schimbare pagini -->
+  <script>
+    function loadPage(pageUrl) {
+      document.getElementById("agora-container").innerHTML = `
+        <agora-component
+          domain="https://eugreen.pre.widening.eu"
+          url="${pageUrl}"
+          auto-resize>
+        </agora-component>
+      `;
+    }
+  </script>
+
+</body>
+</html>
